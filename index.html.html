@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ingeniería Industrial - Proyecto Escolar 2024</title>
+    <meta name="description" content="Guía y herramientas básicas de Ingeniería Industrial para proyecto escolar: OEE, EOQ, checklist 5S y recursos." />
+    <!-- Open Graph -->
+    <meta property="og:title" content="Ingeniería Industrial - Proyecto Escolar 2024" />
+    <meta property="og:description" content="Guía y herramientas básicas de Ingeniería Industrial: calculadora OEE, EOQ y checklist 5S." />
+    <meta property="og:image" content="https://source.unsplash.com/1200x630/?industry,manufacturing" />
+    <meta property="og:type" content="website" />
+    <!-- JSON-LD (Organization simple) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "Proyecto Escolar - Ingeniería Industrial",
+      "url": "http://example.local/",
+      "description": "Material educativo para proyecto escolar en Ingeniería Industrial."
+    }
+    </script>
+
+    <style>
+        /* Base (resumido para el ejemplo) */
+        :root { --primary:#2c3e50; --secondary:#3498db; --success:#2ecc71; --warning:#f39c12; --light:#f8f9fa; }
+        *{box-sizing:border-box}
+        body{font-family:system-ui,Segoe UI,Roboto,sans-serif;margin:0;background:var(--light);color:#222;line-height:1.5}
+        nav{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding:0.8rem}
+        .nav-container{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:0 1rem}
+        .container{max-width:1100px;margin:1.5rem auto;padding:0 1rem}
+        h1{color:var(--primary);margin:0 0 0.4rem 0;font-size:1.6rem}
+        h2{color:var(--primary);margin:1rem 0}
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+        .card{background:#fff;padding:1rem;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+        .card h3{margin-top:0;color:var(--secondary)}
+        label{display:block;font-weight:600;margin-top:0.6rem}
+        input[type="number"], input[type="text"], select, textarea {width:100%;padding:0.5rem;border-radius:6px;border:1px solid #ddd;margin-top:0.25rem}
+        .btn {display:inline-block;background:var(--secondary);color:#fff;padding:0.5rem 0.8rem;border-radius:8px;border:none;cursor:pointer;margin-top:0.6rem}
+        .small {font-size:0.9rem;color:#555}
+        .result {margin-top:0.5rem;font-weight:700}
+        footer{background:#1a252f;color:#fff;padding:1rem;text-align:center;margin-top:2rem}
+        .inline {display:flex;gap:0.5rem;align-items:center}
+        @media print { .no-print{display:none} }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">⚙️ Ingeniería Industrial - Proyecto Escolar</div>
+            <div class="no-print" style="font-size:0.95rem">Universidad de Guadalajara | Centro Universitario de los Valles</div>
+        </div>
+    </nav>
+
+    <main class="container" id="main">
+        <header>
+            <h1>Guía básica + Herramientas</h1>
+            <p class="small">Contenido reducido y útil para un proyecto escolar: calculadoras, checklist descargable y plantilla.</p>
+        </header>
+
+        <!-- ¿Qué es -->
+        <section id="que-es" class="card" aria-labelledby="que-es-title" style="margin-top:1rem">
+            <h2 id="que-es-title">¿Qué es la Ingeniería Industrial?</h2>
+            <p>Rama enfocada en optimizar procesos, recursos y sistemas. Este sitio incluye herramientas prácticas que se usan en proyectos (OEE, EOQ y checklist 5S).</p>
+        </section>
+
+        <!-- Herramientas: OEE y EOQ -->
+        <section id="herramientas" style="margin-top:1rem">
+            <h2>🔧 Herramientas esenciales (para el proyecto)</h2>
+            <p class="small">Solo lo necesario: dos calculadoras y descargas que puedes incluir en tu entrega.</p>
+
+            <div class="grid">
+                <!-- OEE Calculator -->
+                <div class="card" aria-labelledby="oee-title">
+                    <h3 id="oee-title">Calculadora OEE</h3>
+                    <p class="small">Introduce los datos reales de una línea para obtener Disponibilidad, Rendimiento, Calidad y OEE.</p>
+
+                    <label for="oee-planned">Tiempo planeado (min)</label>
+                    <input id="oee-planned" type="number" min="1" value="480" />
+
+                    <label for="oee-downtime">Tiempo de paro (min)</label>
+                    <input id="oee-downtime" type="number" min="0" value="60" />
+
+                    <label for="oee-ideal-rate">Velocidad ideal (piezas / min)</label>
+                    <input id="oee-ideal-rate" type="number" min="0.01" step="0.01" value="2" />
+
+                    <label for="oee-produced">Piezas producidas (total)</label>
+                    <input id="oee-produced" type="number" min="0" value="800" />
+
+                    <label for="oee-good">Piezas buenas</label>
+                    <input id="oee-good" type="number" min="0" value="760" />
+
+                    <button class="btn" id="calcOEEBtn">Calcular OEE</button>
+
+                    <div id="oeeResults" class="result" aria-live="polite" style="margin-top:0.6rem"></div>
+
+                    <p class="small" style="margin-top:0.6rem">Fórmula: OEE = Disponibilidad × Rendimiento × Calidad</p>
+                </div>
+
+                <!-- EOQ Calculator -->
+                <div class="card" aria-labelledby="eoq-title">
+                    <h3 id="eoq-title">Calculadora EOQ</h3>
+                    <p class="small">EOQ = sqrt(2 × D × S / H)</p>
+
+                    <label for="eoq-demand">Demanda anual (D)</label>
+                    <input id="eoq-demand" type="number" min="1" value="10000" />
+
+                    <label for="eoq-order-cost">Costo por pedido (S) (moneda)</label>
+                    <input id="eoq-order-cost" type="number" min="0" step="0.01" value="50" />
+
+                    <label for="eoq-holding">Costo anual de mantener 1 unidad (H) (moneda/unidad/año)</label>
+                    <input id="eoq-holding" type="number" min="0.01" step="0.01" value="2" />
+
+                    <button class="btn" id="calcEOQBtn">Calcular EOQ</button>
+
+                    <div id="eoqResults" class="result" aria-live="polite"></div>
+
+                    <p class="small" style="margin-top:0.6rem">Resultado redondeado a 2 decimales. Usa esto para justificar tamaños de lote en tu proyecto.</p>
+                </div>
+
+                <!-- Descargas necesarias -->
+                <div class="card" aria-labelledby="downloads-title">
+                    <h3 id="downloads-title">Descargas útiles</h3>
+                    <p class="small">Archivos simples que puedes adjuntar en tu entrega.</p>
+
+                    <div style="margin-top:0.6rem">
+                        <button class="btn" id="download5S">Descargar checklist 5S (.txt)</button>
+                        <div style="height:0.5rem"></div>
+                        <button class="btn" id="downloadEOQtemplate">Descargar plantilla EOQ (.csv)</button>
+                    </div>
+
+                    <p class="small" style="margin-top:0.8rem">Los archivos se generan en el navegador y se descargan con nombres adecuados.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recursos resumidos -->
+        <section id="recursos" style="margin-top:1rem">
+            <h2>📚 Recursos (breve)</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Libros y cursos</h3>
+                    <ul>
+                        <li class="small">Lean Thinking (Womack & Jones)</li>
+                        <li class="small">Coursera: Supply Chain / Six Sigma</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Formato de entrega</h3>
+                    <p class="small">Incluye: portada, objetivo, metodología (lean/six sigma), datos antes/después, gráficos y conclusiones.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto mínimo -->
+        <section id="contacto" style="margin-top:1rem" class="card">
+            <h2>Contacto (docente / equipo)</h2>
+            <p class="small">Email: <a href="mailto:ryoga.cabrera5231@alumnos.udg.mx">ryoga.cabrera5231@alumnos.udg.mx</a></p>
+            <div class="no-print small inline" style="margin-top:0.6rem">
+                <button onclick="window.print()" class="btn">Imprimir página (PDF)</button>
+                <span style="color:#666">Usa este botón para generar un PDF de tu entrega.</span>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div>© 2024 - Proyecto Escolar: Ingeniería Industrial — Universidad de Guadalajara</div>
+    </footer>
+
+    <script>
+        // OEE calculation
+        function clamp01(v){ return Math.max(0, Math.min(1, v)); }
+
+        document.getElementById('calcOEEBtn').addEventListener('click', () => {
+            const planned = parseFloat(document.getElementById('oee-planned').value) || 0;
+            const downtime = parseFloat(document.getElementById('oee-downtime').value) || 0;
+            const idealRate = parseFloat(document.getElementById('oee-ideal-rate').value) || 0;
+            const produced = parseFloat(document.getElementById('oee-produced').value) || 0;
+            const good = parseFloat(document.getElementById('oee-good').value) || 0;
+
+            const resultsEl = document.getElementById('oeeResults');
+
+            if (planned <= 0 || idealRate <= 0 || produced <= 0) {
+                resultsEl.textContent = 'Completa valores válidos (tiempo planeado, velocidad ideal y producción).';
+                return;
+            }
+
+            const operatingTime = Math.max(0, planned - downtime);
+            const disponibilidad = clamp01(operatingTime / planned);
+            const rendimiento = clamp01(produced / (operatingTime * idealRate));
+            const calidad = produced > 0 ? clamp01(good / produced) : 0;
+            const oee = disponibilidad * rendimiento * calidad;
+            // Show percentages with 2 decimals
+            resultsEl.innerHTML = `
+                Disponibilidad: ${(disponibilidad*100).toFixed(2)}%<br>
+                Rendimiento: ${(rendimiento*100).toFixed(2)}%<br>
+                Calidad: ${(calidad*100).toFixed(2)}%<br>
+                <strong>OEE: ${(oee*100).toFixed(2)}%</strong>
+            `;
+        });
+
+        // EOQ calculation
+        document.getElementById('calcEOQBtn').addEventListener('click', () => {
+            const D = parseFloat(document.getElementById('eoq-demand').value) || 0;
+            const S = parseFloat(document.getElementById('eoq-order-cost').value) || 0;
+            const H = parseFloat(document.getElementById('eoq-holding').value) || 0;
+            const res = document.getElementById('eoqResults');
+            if (D <= 0 || S <= 0 || H <= 0) {
+                res.textContent = 'Ingresa valores positivos para D, S y H.';
+                return;
+            }
+            const EOQ = Math.sqrt((2 * D * S) / H);
+            res.textContent = `EOQ = ${EOQ.toFixed(2)} unidades (lote óptimo aproximado)`;
+        });
+
+        // Downloads: generate files on the fly
+        function downloadBlob(filename, content, mime='text/plain;charset=utf-8') {
+            const blob = new Blob([content], { type: mime });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 5000);
+        }
+
+        document.getElementById('download5S').addEventListener('click', () => {
+            const text = [
+                "Checklist 5S - Proyecto Escolar",
+                "",
+                "1. Seiri (Clasificar):",
+                "- Separar lo necesario de lo innecesario",
+                "- Etiquetar y eliminar objetos obsoletos",
+                "",
+                "2. Seiton (Ordenar):",
+                "- Ubicar herramientas y materiales con lógica",
+                "- Señalización y lugares asignados",
+                "",
+                "3. Seiso (Limpiar):",
+                "- Rutina de limpieza diaria",
+                "- Revisar condiciones de equipos",
+                "",
+                "4. Seiketsu (Estandarizar):",
+                "- Instructivos y checklist visibles",
+                "- Fotos 'antes/después' para control",
+                "",
+                "5. Shitsuke (Disciplina):",
+                "- Capacitación y auditorías periódicas",
+                "- Mantener hábitos y retroalimentación",
+                ""
+            ].join("\n");
+            downloadBlob('checklist-5S.txt', text, 'text/plain;charset=utf-8');
+        });
+
+        document.getElementById('downloadEOQtemplate').addEventListener('click', () => {
+            // CSV template for EOQ calculations
+            const csv = [
+                "Item,Demanda anual (D),Costo por pedido (S),Costo mantenimiento/unidad (H),EOQ sugerido",
+                "Ejemplo,10000,50,2,"
+            ].join("\n");
+            downloadBlob('plantilla-eoq.csv', csv, 'text/csv;charset=utf-8');
+        });
+
+        // Accessibility small improvement: focus first heading on page load for screen readers
+        window.addEventListener('load', () => {
+            const h1 = document.querySelector('h1');
+            if (h1) h1.setAttribute('tabindex', '-1'), h1.focus();
+        });
+    </script>
+</body>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ingeniería Industrial - Guía Completa Profesional 2024 (Extendida)</title>
+    <meta name="description"
+        content="Guía profesional de Ingeniería Industrial: áreas, metodologías, proyectos, salarios, recursos y preparación profesional." />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --purple: #9b59b6;
+            --dark: #1a252f;
+            --light: #ecf0f1;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero */
+        .hero {
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.85) 0%, rgba(118, 75, 162, 0.85) 100%), url('https://source.unsplash.com/1600x900/?engineering,industry') center/cover no-repeat;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(10, 10, 20, 0.2) 0%, rgba(10, 10, 20, 0.1) 60%, rgba(10, 10, 20, 0.0) 100%);
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button {
+            background: white;
+            color: var(--primary);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            color: var(--secondary);
+            margin: 2rem 0 1rem;
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin: 1.5rem 0 1rem;
+        }
+
+        /* Grid System */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.25rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: var(--primary);
+        }
+
+        .card-gradient {
+            color: white;
+            background: linear-gradient(135deg, var(--secondary), var(--purple));
+        }
+
+        .card-gradient h3 {
+            color: white;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .meta-row {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        /* Info Boxes */
+        .info-box {
+            background: white;
+            border-left: 4px solid var(--secondary);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .info-box-warning {
+            border-left-color: var(--warning);
+            background: #fff9f0;
+        }
+
+        .info-box-success {
+            border-left-color: var(--success);
+            background: #f0fff4;
+        }
+
+        .info-box-danger {
+            border-left-color: var(--accent);
+            background: #fff5f5;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--success) 0%, #27ae60 100%);
+            color: white;
+            padding: 4rem 2rem;
+            margin: 4rem 0;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto 0;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin: 2rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* Lists */
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            padding: 0.5rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        ul li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        ol {
+            padding-left: 2rem;
+        }
+
+        ol li {
+            padding: 0.5rem 0;
+        }
+
+        /* Testimonials */
+        .testimonial {
+            background: white;
+            border-left: 4px solid var(--secondary);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        /* Feature Box */
+        .feature-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 15px;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .feature-box h3,
+        .feature-box h4 {
+            color: white;
+        }
+
+        /* Highlight */
+        .highlight {
+            background: #fff3cd;
+            border-left: 4px solid var(--warning);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .gallery figure {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            margin: 0;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery figcaption {
+            padding: 0.8rem 1rem;
+            font-size: 0.95rem;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .socials {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .socials a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .grid,
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .gallery img {
+                height: 130px;
+            }
+        }
+
+        strong {
+            color: var(--primary);
+        }
+
+        p {
+            margin: 1rem 0;
+        }
+
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--secondary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+        }
+
+        .scroll-top:hover {
+            background: var(--primary);
+        }
+
+        /* Contact Form */
+        .contact-form {
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form button,
+        .contact-form select {
+            padding: 0.9rem;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 0.95rem;
+            width: 100%;
+        }
+
+        .contact-form button {
+            border: none;
+            background: var(--secondary);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0.95rem 1.2rem;
+            border-radius: 8px;
+        }
+
+        .contact-success {
+            background: #e9f9ef;
+            border-left: 4px solid var(--success);
+            padding: 1rem;
+            border-radius: 8px;
+            color: #1f7a3a;
+        }
+
+        .map-embed {
+            width: 100%;
+            height: 300px;
+            border: 0;
+            border-radius: 12px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(52, 152, 219, 0.12);
+            color: var(--secondary);
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">⚙️ Ingeniería Industrial</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#que-es">Qué es</a></li>
+                <li><a href="#areas">Áreas</a></li>
+                <li><a href="#salarios">Salarios</a></li>
+                <li><a href="#metodologias">Metodologías</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#tendencias">Tendencias</a></li>
+                <li><a href="#recursos">Recursos</a></li>
+                <li><a href="#testimonios">Testimonios</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" id="inicio" role="banner" aria-label="Hero - Ingeniería Industrial">
+        <h1>🎓 Ingeniería Industrial</h1>
+        <p>Optimizando el futuro, una mejora a la vez</p>
+        <p style="font-size: 1rem; opacity: 0.95; margin-bottom: 2rem;">Guía Completa Profesional 2024 — Versión
+            extendida con recursos y ejemplos prácticos</p>
+        <a href="#que-es" class="cta-button" aria-label="Ir a Qué es">Explorar la Carrera →</a>
+    </div>
+
+    <div class="container">
+        <!-- ¿QUÉ ES LA INGENIERÍA INDUSTRIAL? -->
+        <section id="que-es" aria-labelledby="que-es-title">
+            <h2 id="que-es-title">🔍 ¿Qué es la Ingeniería Industrial?</h2>
+            <p>La <strong>Ingeniería Industrial</strong> es una rama de la ingeniería que se enfoca en la optimización
+                de procesos, sistemas y organizaciones complejas. A diferencia de otras ingenierías que se especializan
+                en áreas técnicas específicas (como mecánica, eléctrica o civil), la ingeniería industrial tiene un
+                enfoque <strong>holístico e integrador</strong>.</p>
+
+            <div class="info-box info-box-success" aria-live="polite">
+                <h3>Definición Formal</h3>
+                <p>Según el <strong>Institute of Industrial and Systems Engineers (IISE)</strong>:</p>
+                <p><em>"La ingeniería industrial se ocupa del diseño, mejora e instalación de sistemas integrados de
+                        personas, materiales, información, equipos y energía..."</em></p>
+            </div>
+
+            <h3>🎯 Objetivo Principal</h3>
+            <p>El objetivo central es <strong>maximizar la eficiencia y productividad</strong> mientras se minimizan
+                costos, desperdicios y tiempos, todo manteniendo altos estándares de calidad y seguridad.</p>
+
+            <div class="grid">
+                <div class="card">
+                    <img class="card-image" loading="lazy" src="https://source.unsplash.com/800x500/?process,industrial"
+                        alt="Optimización de procesos">
+                    <div class="card-icon">⚙️</div>
+                    <h3>Optimización de Procesos</h3>
+                    <p>Analizar y mejorar flujos de trabajo, eliminar cuellos de botella y reducir tiempos de ciclo para
+                        maximizar throughput.</p>
+                </div>
+
+                <div class="card">
+                    <img class="card-image" loading="lazy" src="https://source.unsplash.com/800x500/?money,business"
+                        alt="Reducción de costos">
+                    <div class="card-icon">💰</div>
+                    <h3>Reducción de Costos</h3>
+                    <p>Identificar y eliminar desperdicios (Muda) en todas sus formas: sobreproducción, esperas,
+                        transporte innecesario, sobreproceso.</p>
+                </div>
+
+                <div class="card">
+                    <img class="card-image" loading="lazy" src="https://source.unsplash.com/800x500/?quality,inspection"
+                        alt="Mejora de calidad">
+                    <div class="card-icon">✨</div>
+                    <h3>Mejora de Calidad</h3>
+                    <p>Implementar sistemas de control estadístico, Six Sigma y metodologías que aseguren
+                        productos/servicios consistentes.</p>
+                </div>
+
+                <div class="card">
+                    <img class="card-image" loading="lazy" src="https://source.unsplash.com/800x500/?systems,design"
+                        alt="Diseño de sistemas">
+                    <div class="card-icon">👥</div>
+                    <h3>Diseño de Sistemas</h3>
+                    <p>Crear sistemas integrados que coordinen personas, materiales, equipos e información de manera
+                        eficiente.</p>
+                </div>
+
+                <div class="card">
+                    <img class="card-image" loading="lazy" src="https://source.unsplash.com/800x500/?operations,control"
+                        alt="Gestión de operaciones">
+                    <div class="card-icon">🔄</div>
+                    <h3>Gestión de Operaciones</h3>
+                    <p>Planear, organizar y controlar recursos para producir bienes y servicios que satisfagan
+                        necesidades del cliente.</p>
+                </div>
+
+                <div class="card">
+                    <img class="card-image" loading="lazy" src="https://source.unsplash.com/800x500/?data,analysis"
+                        alt="Análisis de datos">
+                    <div class="card-icon">📈</div>
+                    <h3>Análisis de Datos</h3>
+                    <p>Utilizar estadística, modelado matemático y simulación para tomar decisiones basadas en evidencia
+                        objetiva.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ÁREAS DE ESPECIALIZACIÓN -->
+        <section id="areas">
+            <h2>🔧 Áreas de Especialización</h2>
+            <p>La ingeniería industrial es extraordinariamente versátil. Los profesionales pueden especializarse en
+                múltiples áreas según sus intereses:</p>
+
+            <div class="grid">
+                <div class="card">
+                    <img class="card-image" loading="lazy" src="https://source.unsplash.com/800x500/?manufacturing,line"
+                        alt="Manufactura y producción">
+                    <div class="card-icon">🏭</div>
+                    <h3>Manufactura y Producción</h3>
+                    <p><strong>Enfoque:</strong> Optimización de procesos productivos, diseño de líneas de ensamblaje,
+                        balanceo de operaciones, gestión de capacidad.</p>
+                    <p><strong>Herramientas:</strong> Lean Manufacturing, 5S, TPM, SMED, Value Stream Mapping.</p>
+                </div>
+
+                <div class="card">
+                    <img class="card-image" loading="lazy"
+                        src="https://source.unsplash.com/800x500/?logistics,warehouse"
+                        alt="Logística y cadena de suministro">
+                    <div class="card-icon">📦</div>
+                    <h3>Logística y Supply Chain</h3>
+                    <p><strong>Enfoque:</strong> Gestión de inventarios, optimización de rutas, coordinación de
+                        proveedores, planeación de demanda.</p>
+                    <p><strong>Herramientas:</strong> EOQ, ABC Analysis, WMS, TMS, forecasting, MRP/ERP.</p>
+                </div>
+
+                <div class="card">
+                    <img class="card-image" loading="lazy"
+                        src="https://source.unsplash.com/800x500/?six-sigma,statistics" alt="Calidad y Six Sigma">
+                    <div class="card-icon">📊</div>
+                    <h3>Calidad y Six Sigma</h3>
+                    <p><strong>Enfoque:</strong> Control estadístico de procesos, reducción de variabilidad,
+                        certificaciones ISO, auditorías de calidad.</p>
+                </div>
+
+                <div class="card">
+                    <img class="card-image" loading="lazy"
+                        src="https://source.unsplash.com/800x500/?consulting,business" alt="Consultoría">
+                    <div class="card-icon">💼</div>
+                    <h3>Consultoría</h3>
+                    <p><strong>Enfoque:</strong> Diagnóstico organizacional, diseño de estrategias de mejora,
+                        implementación de cambios, capacitación.</p>
+                </div>
+
+                <div class="card">
+                    <img class="card-image" loading="lazy"
+                        src="https://source.unsplash.com/800x500/?automation,industry4.0"
+                        alt="Industria 4.0 y automatización">
+                    <div class="card-icon">🤖</div>
+                    <h3>Industria 4.0 y Automatización</h3>
+                    <p><strong>Enfoque:</strong> IoT, sensores inteligentes, manufactura aditiva, cobots, gemelos
+                        digitales, IA aplicada.</p>
+                </div>
+
+                <div class="card">
+                    <img class="card-image" loading="lazy"
+                        src="https://source.unsplash.com/800x500/?project-management,planning"
+                        alt="Gestión de proyectos">
+                    <div class="card-icon">📈</div>
+                    <h3>Gestión de Proyectos</h3>
+                    <p><strong>Enfoque:</strong> Planificación, ejecución y control de proyectos complejos usando
+                        metodologías formales.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SALARIOS -->
+        <section id="salarios">
+            <h2>💰 Panorama Salarial en México</h2>
+            <p>Los ingenieros industriales en México gozan de salarios competitivos que aumentan significativamente con
+                experiencia, certificaciones y dominio del inglés:</p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nivel</th>
+                            <th>Experiencia</th>
+                            <th>Salario Mensual (MXN)</th>
+                            <th>Salario Anual (MXN)</th>
+                            <th>Competencias Clave</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Practicante</strong></td>
+                            <td>Estudiante</td>
+                            <td>$6,000 - $10,000</td>
+                            <td>$72,000 - $120,000</td>
+                            <td>Excel, AutoCAD, apoyo en proyectos</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Junior / Recién Egresado</strong></td>
+                            <td>0-2 años</td>
+                            <td>$12,000 - $18,000</td>
+                            <td>$144,000 - $216,000</td>
+                            <td>Lean básico, diagramación, estudios de tiempo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ingeniero de Proceso</strong></td>
+                            <td>2-5 años</td>
+                            <td>$18,000 - $28,000</td>
+                            <td>$216,000 - $336,000</td>
+                            <td>VSM, 5S, Minitab, liderazgo de proyectos</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ingeniero Senior</strong></td>
+                            <td>5-8 años</td>
+                            <td>$28,000 - $40,000</td>
+                            <td>$336,000 - $480,000</td>
+                            <td>Green/Black Belt, gestión de equipos, DOE</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Especialista / Consultor</strong></td>
+                            <td>8-12 años</td>
+                            <td>$40,000 - $60,000</td>
+                            <td>$480,000 - $720,000</td>
+                            <td>Experto en área, transformaciones organizacionales</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Gerente / Manager</strong></td>
+                            <td>10-15 años</td>
+                            <td>$60,000 - $90,000</td>
+                            <td>$720,000 - $1,080,000</td>
+                            <td>Gestión de planta/departamento, P&L, estrategia</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Director / VP</strong></td>
+                            <td>15+ años</td>
+                            <td>$90,000 - $150,000+</td>
+                            <td>$1,080,000 - $1,800,000+</td>
+                            <td>Múltiples sitios, visión corporativa, C-level</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-box info-box-warning">
+                <h3>💡 Factores que Aumentan el Salario</h3>
+                <ul>
+                    <li><strong>Certificaciones Six Sigma:</strong> Green Belt +15-25%, Black Belt +30-50%</li>
+                    <li><strong>PMP (Project Management Professional):</strong> +20-30%</li>
+                    <li><strong>Dominio del inglés:</strong> Fluido +25-40%, empresas transnacionales</li>
+                    <li><strong>MBA o Maestría:</strong> +20-35% especialmente en posiciones gerenciales</li>
+                    <li><strong>Industria:</strong> Automotriz, aeroespacial y farmacéutica pagan primas de 15-30%</li>
+                    <li><strong>Región:</strong> Monterrey, Querétaro, Guadalajara, Bajío tienen salarios 10-20%
+                        superiores a promedio nacional</li>
+                </ul>
+            </div>
+
+            <h3>🌎 Salarios Internacionales (Referencia)</h3>
+            <div class="grid">
+                <div class="card">
+                    <h3>🇺🇸 Estados Unidos</h3>
+                    <p><strong>Rango:</strong> $60,000 - $95,000 USD anuales</p>
+                    <p><strong>Promedio:</strong> $75,000 USD (~$1,350,000 MXN)</p>
+                    <p><strong>Senior/Manager:</strong> $100,000 - $150,000+ USD</p>
+                    <a class="download-btn" href="#" aria-label="Reporte salarial EEUU">Reporte salarial</a>
+                </div>
+
+                <div class="card">
+                    <h3>🇨🇦 Canadá</h3>
+                    <p><strong>Rango:</strong> $55,000 - $85,000 CAD anuales</p>
+                    <p><strong>Promedio:</strong> $68,000 CAD (~$1,000,000 MXN)</p>
+                </div>
+
+                <div class="card">
+                    <h3>🇩🇪 Alemania</h3>
+                    <p><strong>Rango:</strong> €45,000 - €75,000 anuales</p>
+                    <p><strong>Promedio:</strong> €58,000 (~$1,200,000 MXN)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- METODOLOGÍAS -->
+        <section id="metodologias">
+            <h2>📊 Metodologías Avanzadas</h2>
+            <p>Técnicas especializadas que los ingenieros industriales emplean para resolver problemas complejos:</p>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3>🔬 Diseño de Experimentos (DOE)</h3>
+                    <p><strong>Concepto:</strong> Metodología estadística para planear, ejecutar y analizar experimentos
+                        controlados que identifican relaciones causa-efecto entre variables.</p>
+
+                    <h4>Tipos principales:</h4>
+                    <ul>
+                        <li><strong>Factorial completo:</strong> Explora todas combinaciones de factores</li>
+                        <li><strong>Factorial fraccionado:</strong> Reduce experimentos manteniendo información crítica
+                        </li>
+                        <li><strong>Superficie de respuesta:</strong> Optimiza múltiples variables simultáneamente</li>
+                        <li><strong>Taguchi:</strong> Diseños robustos que minimizan variabilidad</li>
+                    </ul>
+
+                    <p><strong>Aplicaciones:</strong> Optimización de parámetros de proceso, desarrollo de productos,
+                        mejora de formulaciones, reducción de defectos.</p>
+                </div>
+
+                <div class="card">
+                    <h3>⚙️ SMED (Single-Minute Exchange of Die)</h3>
+                    <p><strong>Creador:</strong> Shigeo Shingo en Toyota</p>
+                    <p><strong>Objetivo:</strong> Cambios de herramental en menos de 10 minutos.</p>
+                    <h4>Fases del método:</h4>
+                    <ol>
+                        <li>Separar actividades internas de externas</li>
+                        <li>Convertir internas en externas</li>
+                        <li>Estandarizar y simplificar</li>
+                        <li>Eliminar ajustes con sistemas rápidos</li>
+                    </ol>
+                </div>
+
+                <div class="card">
+                    <h3>🎯 Value Stream Mapping (VSM)</h3>
+                    <p><strong>Definición:</strong> Herramienta visual Lean que mapea todos los pasos desde materia
+                        prima hasta cliente final.</p>
+                    <h4>Proceso de 8 pasos:</h4>
+                    <ol>
+                        <li>Seleccionar familia de productos</li>
+                        <li>Mapear estado actual</li>
+                        <li>Identificar desperdicios</li>
+                        <li>Diseñar estado futuro</li>
+                        <li>Calcular métricas</li>
+                        <li>Crear plan de implementación</li>
+                        <li>Ejecutar mejoras</li>
+                        <li>Verificar y estandarizar</li>
+                    </ol>
+                </div>
+
+                <div class="card">
+                    <h3>📈 Statistical Process Control (SPC)</h3>
+                    <p><strong>Fundador:</strong> Walter Shewhart en Bell Labs (1924)</p>
+                    <h4>Gráficas de control principales:</h4>
+                    <ul>
+                        <li><strong>X-bar y R:</strong> Variables continuas</li>
+                        <li><strong>p y np:</strong> Proporciones de defectuosos</li>
+                        <li><strong>EWMA y CUSUM:</strong> Detección de pequeños cambios</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>🏭 Overall Equipment Effectiveness (OEE)</h3>
+                    <p><strong>Fórmula:</strong> OEE = Disponibilidad × Rendimiento × Calidad</p>
+                    <h4>Benchmarks:</h4>
+                    <ul>
+                        <li>OEE &lt; 65%: Inaceptable</li>
+                        <li>OEE 65-75%: Promedio</li>
+                        <li>OEE 75-85%: Bueno</li>
+                        <li>OEE &gt; 85%: Clase mundial</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>🔄 Hoshin Kanri</h3>
+                    <p><strong>Origen:</strong> Metodología japonesa para alinear objetivos estratégicos con ejecución
+                        diaria.</p>
+                    <h4>Proceso de 7 pasos:</h4>
+                    <ol>
+                        <li>Establecer visión</li>
+                        <li>Desarrollar objetivos anuales</li>
+                        <li>Desplegar objetivos (catchball)</li>
+                        <li>Crear planes tácticos</li>
+                        <li>Implementar proyectos (kaizen)</li>
+                        <li>Revisar mensualmente (PDCA)</li>
+                        <li>Revisión anual</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- ESTADÍSTICAS -->
+        <div class="stats-section" aria-hidden="false">
+            <h2 style="color: white;">📊 Impacto de la Ingeniería Industrial</h2>
+            <div class="stats-grid">
+                <div>
+                    <div class="stat-number">120000</div>
+                    <div>Ingenieros graduados anualmente en México</div>
+                </div>
+                <div>
+                    <div class="stat-number">95</div>
+                    <div>Tasa de empleabilidad en 6 meses (%)</div>
+                </div>
+                <div>
+                    <div class="stat-number">50</div>
+                    <div>Industrias donde puedes trabajar</div>
+                </div>
+                <div>
+                    <div class="stat-number">35</div>
+                    <div>Reducción típica en costos con Lean (%)</div>
+                </div>
+                <div>
+                    <div class="stat-number">5</div>
+                    <div>ROI promedio de Lean (ratio)</div>
+                </div>
+                <div>
+                    <div class="stat-number">78</div>
+                    <div>Satisfacción laboral reportada (%)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GALERÍA -->
+        <section id="galeria">
+            <h2>🖼️ Galería - Inspiración Visual</h2>
+            <p>Imágenes representativas de manufactura, automatización y diseño de planta. Placeholders Unsplash.</p>
+
+            <div class="gallery" aria-label="Galería de Ingeniería Industrial">
+                <figure>
+                    <img src="https://source.unsplash.com/800x600/?assembly-line,manufacturing"
+                        alt="Línea de ensamblaje moderna" loading="lazy">
+                    <figcaption>Línea de producción moderna</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://source.unsplash.com/800x600/?robotics,industrial" alt="Robots colaborativos"
+                        loading="lazy">
+                    <figcaption>Cobots en operación colaborativa</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://source.unsplash.com/800x600/?warehouse,logistics" alt="Almacén inteligente"
+                        loading="lazy">
+                    <figcaption>Almacén con gestión de inventarios</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://source.unsplash.com/800x600/?quality,inspection" alt="Inspección por visión"
+                        loading="lazy">
+                    <figcaption>Inspección automatizada por visión</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://source.unsplash.com/800x600/?sustainability,solar" alt="Sostenibilidad en planta"
+                        loading="lazy">
+                    <figcaption>Planta con energías renovables</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://source.unsplash.com/800x600/?digital-twin,simulation" alt="Gemelo digital"
+                        loading="lazy">
+                    <figcaption>Gemelo digital para simulación</figcaption>
+                </figure>
+            </div>
+
+            <p style="font-size:0.95rem; color: #555; margin-top:1rem;">Nota: Las imágenes usan la API pública de
+                Unsplash
+                (source.unsplash.com). Reemplázalas por recursos propios si dispones de ellos.</p>
+        </section>
+
+        <!-- PROYECTOS TÍPICOS -->
+        <section id="proyectos">
+            <h2>🔨 Proyectos Típicos de Ingenieros Industriales</h2>
+            <p>Ejemplos reales y detallados de proyectos que desarrollan ingenieros industriales:</p>
+
+            <div class="grid">
+                <div class="card">
+                    <img class="card-image" loading="lazy"
+                        src="https://source.unsplash.com/800x500/?inventory,warehouse"
+                        alt="Proyecto reducción de inventarios">
+                    <h3>📦 Reducción de Inventario</h3>
+                    <p><strong>Situación:</strong> Empresa con $2.5M USD en inventario, rotación baja.</p>
+                    <p><strong>Solución:</strong> Análisis ABC, EOQ, punto de reorden y mejora de forecasting.</p>
+                    <p><strong>Resultados:</strong> Inventario reducido -28%, liberación de $700K.</p>
+                </div>
+
+                <div class="card">
+                    <img class="card-image" loading="lazy" src="https://source.unsplash.com/800x500/?oee,manufacturing"
+                        alt="Proyecto mejora de OEE">
+                    <h3>⚡ Mejora de OEE</h3>
+                    <p><strong>Situación:</strong> Línea de envasado con OEE 58%.</p>
+                    <p><strong>Resultados:</strong> OEE 78%, reducción de micro-paros 65%.</p>
+                </div>
+
+                <div class="card">
+                    <img class="card-image" loading="lazy"
+                        src="https://source.unsplash.com/800x500/?plant-layout,factory" alt="Redistribución de planta">
+                    <h3>🏭 Redistribución de Planta</h3>
+                    <p><strong>Diseño:</strong> Layout celular tipo U, supermercado de componentes.</p>
+                    <p><strong>Resultados:</strong> Distancia reducida 42%, WIP -35%.</p>
+                </div>
+
+                <div class="card">
+                    <img class="card-image" loading="lazy" src="https://source.unsplash.com/800x500/?six-sigma,quality"
+                        alt="Six Sigma proyecto">
+                    <h3>📊 Six Sigma para Reducir Defectos</h3>
+                    <p><strong>Problema:</strong> 8,500 DPMO en inyección de plástico.</p>
+                    <p><strong>Resultados:</strong> DPMO 450 (-95%), ahorro $165K USD/año.</p>
+                </div>
+
+                <div class="card">
+                    <img class="card-image" loading="lazy" src="https://source.unsplash.com/800x500/?routing,logistics"
+                        alt="Optimización de rutas">
+                    <h3>🚚 Optimización de Rutas</h3>
+                    <p><strong>Herramienta:</strong> Algoritmo de colonia de hormigas para ruteo.</p>
+                    <p><strong>Resultados:</strong> Kilometraje -23%, entregas a tiempo 97%.</p>
+                </div>
+
+                <div class="card">
+                    <img class="card-image" loading="lazy"
+                        src="https://source.unsplash.com/800x500/?assembly-line,balance" alt="Balanceo de línea">
+                    <h3>⏱️ Balanceo de Línea</h3>
+                    <p><strong>Situación:</strong> 8 estaciones desbalanceadas.</p>
+                    <p><strong>Resultado:</strong> Eficiencia 93%, capacidad +22%.</p>
+                </div>
+            </div>
+
+            <div class="info-box info-box-success">
+                <h3>📋 Elementos Comunes en Proyectos Exitosos</h3>
+                <ul>
+                    <li><strong>Definición clara de problema:</strong> Específico, medible, con impacto cuantificado
+                    </li>
+                    <li><strong>Soporte gerencial:</strong> Sponsor ejecutivo que remueve obstáculos</li>
+                    <li><strong>Equipo multifuncional:</strong> Operadores, técnicos, calidad, mantenimiento</li>
+                    <li><strong>Datos objetivos:</strong> Decisiones basadas en mediciones reales</li>
+                    <li><strong>Quick wins tempranos:</strong> Victorias rápidas para mantener momentum</li>
+                    <li><strong>Comunicación constante:</strong> Updates regulares a stakeholders</li>
+                    <li><strong>Estandarización:</strong> Documentar mejores prácticas</li>
+                    <li><strong>Métricas de seguimiento:</strong> KPIs monitoreados post-implementación</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- TENDENCIAS FUTURAS -->
+        <section id="tendencias">
+            <h2>🚀 Tendencias Futuras en Ingeniería Industrial</h2>
+            <p>La profesión está evolucionando hacia nuevos paradigmas tecnológicos:</p>
+
+            <div class="feature-box">
+                <h3>🤖 Inteligencia Artificial y Machine Learning</h3>
+                <p>La IA está revolucionando la toma de decisiones en manufactura:</p>
+                <ul style="text-align: left; max-width: 800px; margin: 1.5rem auto;">
+                    <li><strong>Mantenimiento predictivo avanzado:</strong> Algoritmos de deep learning predicen fallas
+                        con alta precisión</li>
+                    <li><strong>Optimización dinámica:</strong> Sistemas que ajustan producción en tiempo real</li>
+                    <li><strong>Visión artificial:</strong> Inspección automatizada mediante redes neuronales CNN</li>
+                    <li><strong>Predicción de demanda:</strong> Modelos que consideran cientos de variables</li>
+                </ul>
+            </div>
+
+            <div class="grid">
+                <div class="card card-gradient">
+                    <h3>🌿 Manufactura Sostenible</h3>
+                    <ul>
+                        <li><strong>Cero desperdicios:</strong> Todos los subproductos tienen valor</li>
+                        <li><strong>Energías renovables:</strong> Plantas solares on-site</li>
+                        <li><strong>Diseño para desensamblaje:</strong> Recuperación de componentes</li>
+                    </ul>
+                </div>
+
+                <div class="card card-gradient" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <h3>🔗 Blockchain en Supply Chain</h3>
+                    <ul>
+                        <li><strong>Trazabilidad inmutable:</strong> Registro permanente de transacciones</li>
+                        <li><strong>Smart contracts:</strong> Ejecución automática de contratos</li>
+                    </ul>
+                </div>
+
+                <div class="card card-gradient" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                    <h3>👥 Cobots (Robots Colaborativos)</h3>
+                    <ul>
+                        <li><strong>Seguridad intrínseca:</strong> Sensores detienen al contacto humano</li>
+                        <li><strong>Flexibilidad:</strong> Reconfigurable en minutos</li>
+                    </ul>
+                </div>
+
+                <div class="card card-gradient" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    <h3>📱 Realidad Aumentada/Virtual</h3>
+                    <ul>
+                        <li><strong>Mantenimiento AR:</strong> Instrucciones superpuestas en equipos</li>
+                        <li><strong>Capacitación VR:</strong> Simuladores sin riesgo</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECURSOS -->
+        <section id="recursos">
+            <h2>📚 Recursos para Ingenieros Industriales</h2>
+
+            <h3>📖 Libros Fundamentales</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Título</th>
+                            <th>Autor</th>
+                            <th>Editorial</th>
+                            <th>ISBN</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Lean Thinking: Banish Waste and Create Wealth</td>
+                            <td>James P. Womack, Daniel T. Jones</td>
+                            <td>Free Press, 2nd Ed. 2003</td>
+                            <td>978-0743249270</td>
+                        </tr>
+                        <tr>
+                            <td>Operations Management (13th Edition)</td>
+                            <td>Jay Heizer, Barry Render</td>
+                            <td>Pearson, 2019</td>
+                            <td>978-0134130422</td>
+                        </tr>
+                        <tr>
+                            <td>The Toyota Way</td>
+                            <td>Jeffrey K. Liker</td>
+                            <td>McGraw-Hill, 2004</td>
+                            <td>978-0071392310</td>
+                        </tr>
+                        <tr>
+                            <td>The Goal</td>
+                            <td>Eliyahu M. Goldratt</td>
+                            <td>North River Press, 2004</td>
+                            <td>978-0884271956</td>
+                        </tr>
+                        <tr>
+                            <td>The Lean Six Sigma Pocket Toolbook</td>
+                            <td>Michael L. George, et al.</td>
+                            <td>McGraw-Hill, 2005</td>
+                            <td>978-0071441193</td>
+                        </tr>
+                        <tr>
+                            <td>Supply Chain Management</td>
+                            <td>Sunil Chopra, Peter Meindl</td>
+                            <td>Pearson, 7th Ed. 2018</td>
+                            <td>978-0134731889</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>🎓 Cursos Online Recomendados (MOOCs)</h3>
+            <div class="grid">
+                <div class="card">
+                    <h3>Coursera</h3>
+                    <ul>
+                        <li>"Supply Chain Management" - Rutgers University</li>
+                        <li>"Six Sigma Yellow Belt" - University System of Georgia</li>
+                        <li>"Operations Management" - University of Illinois</li>
+                        <li>"Business Analytics" - Wharton School, UPenn</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>edX</h3>
+                    <ul>
+                        <li>"Lean Production" - TU Munich</li>
+                        <li>"Supply Chain Fundamentals" - MIT (MITx)</li>
+                        <li>"Data Science for Engineers" - DelftX</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>LinkedIn Learning</h3>
+                    <ul>
+                        <li>"Learning Lean Six Sigma"</li>
+                        <li>"Project Management Foundations"</li>
+                        <li>"Excel Statistics Essential Training"</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Udemy</h3>
+                    <ul>
+                        <li>"Lean Six Sigma Green Belt Certification"</li>
+                        <li>"Manufacturing Process Automation"</li>
+                        <li>"Python for Data Analysis and Visualization"</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>🌐 Sitios Web Especializados</h3>
+            <div class="grid">
+                <div class="card">
+                    <h3>iSixSigma.com</h3>
+                    <p>Artículos, foros y recursos gratuitos sobre Six Sigma y mejora de calidad</p>
+                </div>
+                <div class="card">
+                    <h3>Lean.org</h3>
+                    <p>Instituto oficial de Lean Enterprise, casos de estudio, webinars gratuitos</p>
+                </div>
+                <div class="card">
+                    <h3>APICS.org</h3>
+                    <p>Recursos de supply chain, certificaciones CPIM/CSCP</p>
+                </div>
+                <div class="card">
+                    <h3>IndustryWeek.com</h3>
+                    <p>Noticias de manufactura, tendencias, mejores prácticas</p>
+                </div>
+            </div>
+
+            <h3>🏛️ Asociaciones Profesionales</h3>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>México</h3>
+                    <ul>
+                        <li><strong>CIIIA:</strong> Colegio de Ingenieros Industriales, Administrativos y Afines</li>
+                        <li><strong>IIM:</strong> Instituto de Ingeniería de México</li>
+                        <li><strong>AMEE:</strong> Asociación Mexicana de Ergonomía</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Internacional</h3>
+                    <ul>
+                        <li><strong>IISE:</strong> Institute of Industrial and Systems Engineers (USA)</li>
+                        <li><strong>APICS:</strong> Association for Supply Chain Management</li>
+                        <li><strong>ASQ:</strong> American Society for Quality</li>
+                    </ul>
+                    <p style="margin-top: 0.5rem;"><a class="download-btn" href="#"
+                            aria-label="Guía de certificaciones">Guía de certificaciones</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIOS -->
+        <section id="testimonios">
+            <h2>💬 Testimonios de Profesionales</h2>
+            <p>Experiencias reales de ingenieros industriales en diferentes etapas de sus carreras:</p>
+
+            <div class="testimonial">
+                <div class="testimonial-text">
+                    "Después de 8 años en manufactura automotriz, puedo decir que la ingeniería industrial fue la mejor
+                    decisión de mi carrera. He trabajado en México, Estados Unidos y ahora Alemania..."
+                </div>
+                <div class="testimonial-author">— María González, Senior Process Engineer, BMW Munich</div>
+            </div>
+
+            <div class="testimonial">
+                <div class="testimonial-text">
+                    "Estudié ingeniería industrial pensando solo en manufactura, pero terminé en consultoría
+                    estratégica. Las habilidades de análisis de datos, resolución de problemas y pensamiento sistémico
+                    son aplicables a cualquier negocio."
+                </div>
+                <div class="testimonial-author">— Carlos Ramírez, Senior Consultant, Deloitte</div>
+            </div>
+
+            <div class="testimonial">
+                <div class="testimonial-text">
+                    "Como recién egresada, conseguí empleo en 2 semanas en una empresa aeroespacial. El salario inicial
+                    fue muy competitivo y las oportunidades de crecimiento son enormes."
+                </div>
+                <div class="testimonial-author">— Ana Martínez, Process Engineer Jr., Safran Aerosystems</div>
+            </div>
+        </section>
+
+        <!-- GLOSARIO -->
+        <section aria-labelledby="glosario-title">
+            <h2 id="glosario-title">📖 Glosario de Términos Esenciales</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Término</th>
+                            <th>Definición</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>5S</strong></td>
+                            <td>Metodología japonesa: Seiri, Seiton, Seiso, Seiketsu, Shitsuke</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kaizen</strong></td>
+                            <td>Filosofía de mejora continua mediante pequeños cambios incrementales constantes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kanban</strong></td>
+                            <td>Sistema de señales visuales para controlar flujo pull</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Muda</strong></td>
+                            <td>"Desperdicio" - 7 tipos: sobreproducción, espera, transporte, sobreproceso, inventario,
+                                movimiento, defectos</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Poka-Yoke</strong></td>
+                            <td>Dispositivo o método "a prueba de errores" que previene defectos por error humano</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Takt Time</strong></td>
+                            <td>Ritmo de producción requerido para satisfacer demanda = Tiempo disponible / Demanda</td>
+                        </tr>
+                        <tr>
+                            <td><strong>WIP</strong></td>
+                            <td>Work In Process - inventario de productos parcialmente terminados</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- FAQ (Nuevo contenido) -->
+        <section id="faq">
+            <h2>❓ Preguntas Frecuentes (FAQ)</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>¿Qué materias son clave en la carrera?</h3>
+                    <p>Matemáticas aplicadas, estadística, investigación de operaciones, control de calidad, procesos de
+                        manufactura y ergonomía.</p>
+                </div>
+                <div class="card">
+                    <h3>¿Necesito programar?</h3>
+                    <p>No es requisito absoluto, pero conocimientos de Python, R o MATLAB son cada vez más valorados
+                        para análisis y automatización.</p>
+                </div>
+                <div class="card">
+                    <h3>¿Qué certificaciones me ayudan a destacar?</h3>
+                    <p>Six Sigma (Green/Black Belt), PMP, CPIM/CSCP (APICS), certificaciones en Industry 4.0 y
+                        herramientas de data analytics.</p>
+                </div>
+                <div class="card">
+                    <h3>¿Es posible trabajar en el extranjero?</h3>
+                    <p>Sí. La ingeniería industrial es altamente transferible. Dominio del inglés y experiencia
+                        internacional aumentan la empleabilidad.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section id="contacto">
+            <h2>📞 Información de Contacto</h2>
+            <div class="grid-2">
+                <div class="card" aria-labelledby="u-deg-title">
+                    <h3 id="u-deg-title">Universidad de Guadalajara</h3>
+                    <p><strong>Centro:</strong> Centro Universitario de los Valles</p>
+                    <p><strong>Email:</strong> <a
+                            href="mailto:ryoga.cabrera5231@alumnos.udg.mx">ryoga.cabrera5231@alumnos.udg.mx</a></p>
+                    <p><strong>Teléfono:</strong> +52 332 869 7436</p>
+                    <p><strong>Ubicación:</strong> Guadalajara, Jalisco, México</p>
+                    <div style="margin-top:1rem;">
+                        <iframe class="map-embed" loading="lazy" title="Mapa Guadalajara"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3732.4998887383183!2d-103.34960908444142!3d20.67624658616078!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8428b66d8bdcbcb1%3A0xe06b1f1d0a5f3dfe!2sGuadalajara%2C%20Jalisco%2C%20Mexico!5e0!3m2!1sen!2sus!4v1711234567890"
+                            allowfullscreen></iframe>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>💡 Próximos Pasos</h3>
+                    <p>Si estás interesado en la carrera:</p>
+                    <ul>
+                        <li>Investigar programas universitarios acreditados</li>
+                        <li>Hablar con profesionales en activo</li>
+                        <li>Considerar prácticas profesionales tempranas</li>
+                        <li>Comenzar con certificaciones básicas</li>
+                    </ul>
+
+                    <h4>Contacto rápido</h4>
+                    <form id="contactForm" class="contact-form" aria-label="Formulario de contacto">
+                        <input type="text" id="name" name="name" placeholder="Tu nombre" required />
+                        <input type="email" id="email" name="email" placeholder="Tu email" required />
+                        <select id="interest" name="interest">
+                            <option value="">Selecciona un interés</option>
+                            <option>Prácticas</option>
+                            <option>Colaboración académica</option>
+                            <option>Cursos y certificaciones</option>
+                            <option>Consultoría</option>
+                        </select>
+                        <textarea id="message" name="message" rows="4" placeholder="Mensaje"></textarea>
+                        <button type="submit">Enviar Mensaje</button>
+                        <div id="contactResult" aria-live="polite" style="display:none; margin-top:0.8rem;"></div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="feature-box" style="margin-top: 3rem;">
+                <h3>🎯 ¿Listo para Comenzar tu Viaje?</h3>
+                <p style="font-size: 1.2rem; margin: 1.5rem 0;">
+                    Ya sea que estés considerando esta carrera, actualmente estudiando, o buscando avanzar
+                    profesionalmente, el mundo necesita ingenieros industriales que optimicen procesos, mejoren calidad
+                    y creen valor sostenible.
+                </p>
+                <p style="font-size: 1.1rem; font-weight: 600;">
+                    La optimización comienza hoy. ¿Cuál será tu contribución a la ingeniería industrial?
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h3 style="margin-bottom: 1rem;">⚙️ Ingeniería Industrial</h3>
+            <p style="margin: 0.5rem 0;">© 2024 - Todos los derechos reservados</p>
+            <p style="margin: 0.5rem 0;">Desarrollado con dedicación para estudiantes y profesionales de la ingeniería
+                industrial</p>
+            <p style="margin-top: 2rem; opacity: 0.8;">Universidad de Guadalajara | Centro Universitario de los Valles
+            </p>
+            <p style="margin: 1rem 0;">Contacto: <a href="mailto:ryoga.cabrera5231@alumnos.udg.mx"
+                    style="color:#fff;">ryoga.cabrera5231@alumnos.udg.mx</a> | Tel: +52 332 869 7436</p>
+            <p style="margin: 1rem 0; font-size: 0.9rem;">Última actualización: Noviembre 2024 | Versión 2.1</p>
+
+            <div class="socials" role="navigation" aria-label="Redes sociales">
+                <a href="#" aria-label="LinkedIn" title="LinkedIn">
+                    <!-- simple SVG icon -->
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M4.98 3.5C4.98 4.604 4.09 5.5 2.98 5.5C1.87 5.5 1 4.604 1 3.5C1 2.396 1.87 1.5 2.98 1.5C4.09 1.5 4.98 2.396 4.98 3.5Z"
+                            fill="white" />
+                        <path d="M6 8H0V24H6V8Z" fill="white" />
+                        <path
+                            d="M24 24H18V15.5C18 13.57 17.43 12 15 12C13.57 12 12.98 13.07 12.5 13.82V24H6.5V8H12.2V10.1C12.95 9.3 14.2 8 16.9 8C21.2 8 24 10.8 24 15.63V24Z"
+                            fill="white" />
+                    </svg>
+                </a>
+                <a href="#" aria-label="Twitter" title="Twitter">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M24 4.557a9.83 9.83 0 01-2.828.775 4.932 4.932 0 002.165-2.724 9.865 9.865 0 01-3.127 1.195A4.916 4.916 0 0016.616 3c-2.717 0-4.92 2.2-4.92 4.917 0 .385.043.76.127 1.122C7.728 8.838 4.1 6.86 1.67 3.905a4.822 4.822 0 00-.666 2.475c0 1.708.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06c0 2.388 1.697 4.382 3.946 4.833a4.935 4.935 0 01-2.224.085c.626 1.957 2.444 3.379 4.6 3.421A9.864 9.864 0 010 21.543a13.94 13.94 0 007.548 2.212c9.056 0 14.01-7.514 14.01-14.01 0-.213-.005-.425-.014-.636A10.012 10.012 0 0024 4.557z"
+                            fill="white" />
+                    </svg>
+                </a>
+                <a href="#" aria-label="GitHub" title="GitHub">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12 .5C5.7.5.9 5.3.9 11.6c0 4.6 2.9 8.5 6.9 9.9.5.1.7-.2.7-.5v-1.9c-2.8.6-3.3-1.2-3.3-1.2-.4-1.1-1-1.4-1-1.4-.8-.6.1-.6.1-.6.9.1 1.4.9 1.4.9.8 1.4 2.1 1 2.6.8.1-.6.3-1 .5-1.2-2.2-.3-4.5-1.1-4.5-4.9 0-1.1.4-2.1 1.1-2.8-.1-.3-.5-1.3.1-2.8 0 0 .9-.3 2.9 1.1.8-.2 1.6-.3 2.4-.3s1.6.1 2.4.3c2-1.5 2.9-1.1 2.9-1.1.6 1.5.2 2.5.1 2.8.7.7 1.1 1.6 1.1 2.8 0 3.8-2.4 4.6-4.6 4.9.3.3.6.9.6 1.9v2.8c0 .3.2.7.7.5 4-1.4 6.9-5.3 6.9-9.9C23.1 5.3 18.3.5 12 .5z"
+                            fill="white" />
+                    </svg>
+                </a>
+            </div>
+
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2);">
+                <p style="font-style: italic; font-size: 1.1rem;">⚙️ Optimizando el futuro, una mejora a la vez ⚙️</p>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">Kaizen: 改善 (Cambio para mejor)</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="scroll-top" id="scrollTop" role="button" aria-label="Ir arriba">↑</div>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                // allow external anchors (href="#") to behave as intended
+                const href = this.getAttribute('href');
+                if (!href || href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll to top button
+        const scrollTop = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        scrollTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease-out';
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+
+        // Observe major elements
+        document.querySelectorAll('.card, .testimonial, .info-box, .feature-box, .gallery figure').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+
+        // Counter animation for stats (improved parsing)
+        const animateCounter = (element, target) => {
+            let current = 0;
+            const increment = Math.max(1, Math.floor(target / 60));
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 20);
+        };
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        const text = stat.textContent;
+                        const number = parseInt(text.replace(/[^0-9]/g, ''));
+                        if (!isNaN(number) && number > 0) {
+                            stat.textContent = '0';
+                            setTimeout(() => animateCounter(stat, number), 200);
+                        }
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // Contact form handler (simulación)
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const interest = document.getElementById('interest').value;
+                const message = document.getElementById('message').value.trim();
+                const result = document.getElementById('contactResult');
+
+                // Validación básica
+                if (!name || !email) {
+                    result.style.display = 'block';
+                    result.className = 'contact-success';
+                    result.textContent = 'Por favor completa tu nombre y correo.';
+                    return;
+                }
+
+                // Simular envío
+                result.style.display = 'block';
+                result.className = 'contact-success';
+                result.textContent = 'Gracias, ' + name + '. Tu mensaje fue recibido. Responderemos a ' + email + ' en breve.';
+
+                // Limpiar formulario (simulación)
+                contactForm.reset();
+
+                // En una integración real, aquí harías fetch() al endpoint del servidor.
+            });
+        }
+
+        // Accessibility: add skip link focus handling (progressive enhancement)
+        (function addSkipLink() {
+            const skip = document.createElement('a');
+            skip.href = '#que-es';
+            skip.textContent = 'Saltar al contenido';
+            skip.style.position = 'absolute';
+            skip.style.top = '-40px';
+            skip.style.left = '1rem';
+            skip.style.background = '#fff';
+            skip.style.color = '#000';
+            skip.style.padding = '0.5rem';
+            skip.style.zIndex = '1001';
+            skip.style.borderRadius = '4px';
+            skip.addEventListener('focus', () => skip.style.top = '1rem');
+            skip.addEventListener('blur', () => skip.style.top = '-40px');
+            document.body.prepend(skip);
+        })();
+    </script>
+</body>
+
+</html>
